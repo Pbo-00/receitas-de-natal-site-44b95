@@ -2,6 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>/* modo teste: ?teste=1 liga, ?teste=0 desliga */
+(function(){try{var q=new URLSearchParams(location.search);if(q.get('teste')==='1')localStorage.setItem('modoTeste','1');if(q.get('teste')==='0')localStorage.removeItem('modoTeste');window.MODO_TESTE=localStorage.getItem('modoTeste')==='1'}catch(e){window.MODO_TESTE=false}})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Receitas de Natal | Sua ceia resolvida</title>
 <meta name="description" content="170 receitas de Natal com passo a passo, do prato principal à sobremesa.">
@@ -12,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
+    if(!window.MODO_TESTE)(function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
@@ -20,6 +24,7 @@
 </script>
 <!-- Meta Pixel Code -->
 <script>
+if(!window.MODO_TESTE){
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -31,10 +36,8 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '2722368894851499');
 fbq('track', 'PageView');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.btn');if(a&&/^https?:/.test(a.getAttribute('href')||'')){try{fbq('track','InitiateCheckout')}catch(_){}}});
+}
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2722368894851499&ev=PageView&noscript=1"
-/></noscript>
 <!-- End Meta Pixel Code -->
 <style>
 :root{--g:#123B24;--g2:#1C5434;--r:#C62828;--r2:#9E1C1C;--gold:#E2B84C;--cream:#FFF8EC;--ink:#2B211B}
@@ -235,6 +238,15 @@ footer{background:var(--g);color:rgba(255,255,255,.6);text-align:center;font-siz
 </section>
 
 <footer>Receitas de Natal © 2026 · Todos os direitos reservados</footer>
-<script src="https://ofertinha.shop/t.js" async></script>
+<script>
+if(window.MODO_TESTE){
+  var b=document.createElement('div');b.textContent='MODO TESTE · métricas desligadas (?teste=0 para sair)';
+  b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#111;color:#fff;font:600 12px/1 Poppins,sans-serif;text-align:center;padding:9px';
+  document.body.appendChild(b);
+  document.querySelectorAll('a[href*="ofertinha.shop/c/"],a[href*="pay.cakto"],a[href*="pay.hotmart"]').forEach(function(a){try{var u=new URL(a.href);u.searchParams.set('teste','1');a.href=u.toString()}catch(e){}});
+}else{
+  var s=document.createElement('script');s.src='https://ofertinha.shop/t.js';s.async=true;document.body.appendChild(s);
+}
+</script>
 </body>
 </html>

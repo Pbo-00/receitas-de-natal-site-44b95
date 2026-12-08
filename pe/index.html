@@ -2,6 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>/* modo teste: ?teste=1 liga, ?teste=0 desliga */
+(function(){try{var q=new URLSearchParams(location.search);if(q.get('teste')==='1')localStorage.setItem('modoTeste','1');if(q.get('teste')==='0')localStorage.removeItem('modoTeste');window.MODO_TESTE=localStorage.getItem('modoTeste')==='1'}catch(e){window.MODO_TESTE=false}})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recetas de Navidad · Edición Perú: 74 recetas paso a paso (e-book PDF)</title>
 <meta name="description" content="Las recetas típicas de la Navidad peruana, clásicos y opciones ligeras, con paso a paso detallado. E-book en PDF con acceso inmediato.">
@@ -11,9 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://ofertinha.shop/t.js" async></script>
 <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
+    if(!window.MODO_TESTE)(function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
@@ -21,6 +24,7 @@
 </script>
 <!-- Meta Pixel Code -->
 <script>
+if(!window.MODO_TESTE){
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -32,10 +36,8 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '2722368894851499');
 fbq('track', 'PageView');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.btn');if(a&&/^https?:/.test(a.getAttribute('href')||'')){try{fbq('track','InitiateCheckout')}catch(_){}}});
+}
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2722368894851499&ev=PageView&noscript=1"
-/></noscript>
 <!-- End Meta Pixel Code -->
 <style>
 :root{--red:#8E1B1B;--red2:#B32D2D;--green:#1E5631;--dgreen:#143D22;--gold:#C9A227;--gold2:#E5C766;--cream:#FBF6EC;--cream2:#F3EAD7;--ink:#3A2A22;--mint:#EAF1E6}
@@ -271,6 +273,16 @@ if(!('IntersectionObserver' in window))return;var hv=true,ov=false;
 function u(){s.classList.toggle('on',!hv&&!ov)}
 new IntersectionObserver(function(e){hv=e[0].isIntersecting;u()}).observe(h);
 new IntersectionObserver(function(e){ov=e[0].isIntersecting;u()}).observe(o);})();
+</script>
+<script>
+if(window.MODO_TESTE){
+  var b=document.createElement('div');b.textContent='MODO TESTE · métricas desligadas (?teste=0 para sair)';
+  b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#111;color:#fff;font:600 12px/1 Poppins,sans-serif;text-align:center;padding:9px';
+  document.body.appendChild(b);
+  document.querySelectorAll('a[href*="ofertinha.shop/c/"],a[href*="pay.cakto"],a[href*="pay.hotmart"]').forEach(function(a){try{var u=new URL(a.href);u.searchParams.set('teste','1');a.href=u.toString()}catch(e){}});
+}else{
+  var s=document.createElement('script');s.src='https://ofertinha.shop/t.js';s.async=true;document.body.appendChild(s);
+}
 </script>
 </body>
 </html>
