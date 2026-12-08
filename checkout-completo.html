@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Compra 100% segura | Receitas de Natal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#123B24;--g2:#1C5434;--r:#C62828;--r2:#9E1C1C;--gold:#E2B84C;--cream:#FFF8EC;--line:#E9DCC2;--ink:#2B211B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--cream) url("https://receitas-de-natal-ebook.netlify.app/assets/checkout/fundo.png") repeat;background-size:36px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;padding:14px 14px 40px}
+.secure{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.85rem;font-weight:600;color:var(--g);margin-bottom:10px}
+/* topo */
+.topo{text-align:center;margin-bottom:14px}
+.topo h1{font-family:"Baloo 2",Poppins,sans-serif;font-weight:800;color:var(--g);font-size:clamp(2.1rem,9vw,2.8rem);line-height:1;margin-bottom:4px}
+.topo h1 em{font-style:normal;color:var(--r);display:block}
+.topo .img{position:relative;max-width:400px;margin:0 auto}
+.topo .img img{width:100%;display:block}
+.ticket{position:absolute;right:0;bottom:4%;transform:rotate(-4deg);background:var(--gold);border:4px solid #fff;outline:3px solid var(--r);border-radius:16px;padding:7px 16px 7px 28px;text-align:center;box-shadow:0 10px 22px rgba(0,0,0,.25)}
+.ticket:before{content:"";position:absolute;left:9px;top:50%;width:11px;height:11px;margin-top:-5px;border-radius:50%;background:var(--g)}
+.ticket small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--g)}
+.ticket b{display:block;font-size:1.6rem;font-weight:700;color:var(--r);line-height:1.05;white-space:nowrap}
+/* blocos */
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.box h2{font-family:"Baloo 2",Poppins,sans-serif;font-size:1.15rem;font-weight:800;color:var(--g);line-height:1;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.box h2 i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font-family:Poppins,sans-serif;font-size:.8rem;font-weight:700;line-height:1;padding-top:1px}
+label{display:block;font-size:.8rem;font-weight:600;margin:0 0 5px}
+input[type=text],input[type=email],input[type=tel]{width:100%;font:inherit;font-size:1rem;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;outline:none}
+input:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(18,59,36,.12)}
+input.bad{border-color:var(--r)}
+.field:last-child input{margin-bottom:0}
+/* bump */
+.bump+.bump{margin-top:10px}
+.bump{display:flex;gap:12px;align-items:center;font-weight:400;margin:0;border:2px dashed var(--gold);background:#FFFBF2;border-radius:14px;padding:12px;cursor:pointer}
+.bump img{width:52px;border-radius:4px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.bump .t{flex:1;font-size:.88rem;line-height:1.3}
+.bump .t b{display:block;color:var(--g);font-family:"Baloo 2",Poppins,sans-serif;font-weight:800;font-size:1.05rem;line-height:1.1}
+.bump .t span{display:block;color:var(--r);font-weight:700;margin-top:2px}
+.bump input{width:22px;height:22px;accent-color:var(--g);flex:0 0 auto}
+/* pagamento */
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay label{margin:0;border:2px solid var(--line);border-radius:12px;padding:12px;text-align:center;cursor:pointer;font-size:.9rem}
+.pay label small{display:block;font-weight:500;font-size:.72rem;opacity:.7}
+.pay input{display:none}
+.pay input:checked+label{border-color:var(--g);background:#F1F7F2;color:var(--g)}
+.card-fields{display:none;margin-top:12px}
+.card-fields.on{display:block}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* total + botão */
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:4px 4px 12px;font-weight:600}
+.total b{font-family:"Baloo 2",Poppins,sans-serif;font-weight:800;font-size:2rem;color:var(--g);line-height:1}
+.btn{width:100%;border:0;cursor:pointer;background:var(--r);color:#fff;font:inherit;font-weight:700;font-size:1.12rem;padding:18px;border-radius:14px;box-shadow:0 5px 0 var(--r2),0 12px 24px rgba(0,0,0,.18)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--r2)}
+.btn:disabled{opacity:.7;cursor:wait}
+.bumpbox{display:none}
+.bumpbox.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.trust{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:.75rem;font-weight:600;color:var(--g);margin-top:14px;opacity:.85}
+/* erro */
+.err{display:none;background:#FDECEC;color:var(--r2);border:1px solid #F3C4C4;border-radius:12px;padding:11px 13px;margin:0 0 12px;font-size:.88rem;font-weight:500}
+.err.on{display:block}
+/* tela do Pix */
+.pixbox{display:none;text-align:center}
+.pixbox.on{display:block;animation:pop .35s ease}
+.pixbox h2{justify-content:center}
+.pixbox .pv{color:var(--g);font-weight:600;margin-bottom:6px}
+.pixbox .pv b{font-family:"Baloo 2",Poppins,sans-serif;font-size:1.6rem;font-weight:800}
+.pixbox .qr{width:220px;height:220px;display:block;margin:4px auto 10px;image-rendering:pixelated}
+.pixbox .code{width:100%;font:inherit;font-size:.75rem;color:#6b5d50;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#FFFBF2;margin-bottom:10px;text-overflow:ellipsis}
+.steps{text-align:left;margin:16px 0 4px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;font-size:.88rem;margin-bottom:9px}
+.steps li:before{content:counter(s);flex:0 0 24px;height:24px;border-radius:50%;background:var(--gold);color:var(--g);font-weight:700;font-size:.8rem;display:inline-flex;align-items:center;justify-content:center}
+.wait{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--g);font-weight:600;font-size:.9rem;margin-top:12px}
+.spin{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--g);border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.exp{font-size:.75rem;opacity:.7;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="secure">🔒 Compra 100% segura</div>
+
+  <div class="topo">
+    <h1>170 Receitas <em>de Natal</em></h1>
+    <div class="img">
+      <img src="https://receitas-de-natal-ebook.netlify.app/assets/checkout/capas.png" alt="Receitas de Natal">
+      <div class="ticket"><small>POR APENAS</small><b id="tk">R$ 19,90</b></div>
+    </div>
+  </div>
+
+  <form id="f" onsubmit="return enviar(event)" novalidate>
+    <div class="box">
+      <h2><i>1</i>Seus dados</h2>
+      <div class="field"><label for="nome">Nome completo</label><input id="nome" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="email">E-mail <small style="font-weight:400;opacity:.7">(o acesso chega aqui)</small></label><input id="email" type="email" autocomplete="email" inputmode="email" required></div>
+      <div class="field"><label for="zap">WhatsApp</label><input id="zap" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required></div>
+    </div>
+
+    <div class="box bumpbox" id="bb"><div id="bumps"></div></div>
+
+    <div class="box">
+      <h2><i>2</i>Pagamento</h2>
+      <div class="pay">
+        <input type="radio" name="m" id="pix" value="pix" checked><label for="pix">Pix<small>aprovação na hora</small></label>
+        <input type="radio" name="m" id="cartao" value="cartao"><label for="cartao">Cartão<small>crédito</small></label>
+      </div>
+      <div class="card-fields" id="cf">
+        <label for="cn">Número do cartão</label><input id="cn" type="tel" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000">
+        <label for="ch">Nome no cartão</label><input id="ch" type="text" autocomplete="cc-name">
+        <div class="row">
+          <div><label for="ce">Validade</label><input id="ce" type="tel" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA"></div>
+          <div><label for="cv">CVV</label><input id="cv" type="tel" inputmode="numeric" autocomplete="cc-csc" placeholder="123"></div>
+        </div>
+        <label for="cpf">CPF do titular</label><input id="cpf" type="tel" inputmode="numeric" placeholder="000.000.000-00">
+      </div>
+    </div>
+
+    <div class="total"><span>Total</span><b id="tot">R$ 19,90</b></div>
+    <div class="err" id="err"></div>
+    <button class="btn" id="go" type="submit">Gerar Pix</button>
+    <div class="trust"><span>🔒 Pagamento seguro</span><span>🛡️ Garantia de 7 dias</span><span>⚡ Acesso na hora</span></div>
+  </form>
+
+  <!-- tela do Pix (aparece depois de gerar) -->
+  <div class="box pixbox" id="pixbox">
+    <h2><i>✓</i>Falta pouco!</h2>
+    <p class="pv">Pague <b id="pv">R$ 19,90</b> com Pix</p>
+    <img class="qr" id="qr" alt="QR Code do Pix">
+    <input class="code" id="pc" readonly aria-label="Código Pix copia e cola">
+    <button class="btn" id="cp" type="button">Copiar código Pix</button>
+    <ol class="steps">
+      <li>Abra o app do seu banco e escolha <b>Pix copia e cola</b></li>
+      <li>Cole o código e confirme o pagamento</li>
+      <li>Pronto! O acesso chega no seu e-mail na hora</li>
+    </ol>
+    <div class="wait" id="wait"><span class="spin"></span><span id="ws">Aguardando pagamento...</span></div>
+    <div class="exp" id="exp"></div>
+  </div>
+</div>
+
+<!-- Appmax: o SDK lê o cartão destes campos ocultos e devolve um token. Número e CVV nunca vão pro nosso servidor. -->
+<form data-appmax-customer hidden></form>
+<form data-appmax-checkout id="axf" method="post" hidden autocomplete="off"><input name="card-number"><input name="card-holder-name"><input name="exp-month"><input name="exp-year"><input name="cvv"></form>
+
+<script>
+/* ===== CONFIG ===== */
+const API = "https://ofertinha.shop/api/checkout/receitas-de-natal"; // endpoint da sua plataforma
+const PRECO_PADRAO = 19.90; // usado só se a API falhar
+// Appmax (tokenização do cartão no navegador). O External ID é público; nenhuma chave secreta fica aqui.
+const APPMAX_SCRIPT = "https://scripts.appmax.com.br/appmax.min.js";
+const APPMAX_EXTERNAL_ID = "947cd4a3-4843-422f-a9c4-26115a46e003";
+/* ================== */
+
+const ORIGIN = new URL(API).origin;
+let BASE = PRECO_PADRAO, BUMPS = [];
+const fmt = v => "R$ " + Number(v).toFixed(2).replace(".", ",");
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dig = v => String(v || "").replace(/\D/g, "");
+
+function selecionados(){ return [...document.querySelectorAll(".bump input:checked")].map(i => i.value); }
+function totalAtual(){
+  const ids = selecionados();
+  const cents = Math.round(BASE * 100) + BUMPS.filter(b => ids.includes(String(b.id))).reduce((s, b) => s + Math.round(Number(b.preco) * 100), 0);
+  return cents / 100;
+}
+function upd(){
+  $("tot").textContent = fmt(totalAtual());
+  const card = $("cartao").checked;
+  $("cf").classList.toggle("on", card);
+  if (!$("go").disabled) $("go").textContent = card ? "Finalizar compra" : "Gerar Pix";
+}
+function renderBumps(){
+  $("bumps").innerHTML = BUMPS.map(b => `
+    <label class="bump">
+      ${b.imagem ? `<img src="${esc(b.imagem)}" alt="">` : ""}
+      <div class="t"><b>${esc(b.nome)}</b>${esc(b.descricao)}<span>+ ${fmt(b.preco)}</span></div>
+      <input type="checkbox" value="${esc(b.id)}">
+    </label>`).join("");
+  $("bumps").querySelectorAll("input").forEach(i => i.addEventListener("change", upd));
+}
+async function carregar(){
+  try{
+    const r = await fetch(API + location.search, {headers:{Accept:"application/json"}});
+    if(!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    if(d.produto && d.produto.preco) BASE = Number(d.produto.preco);
+    BUMPS = Array.isArray(d.bumps) ? d.bumps.filter(b => b && b.id != null && b.nome && b.preco != null) : [];
+  }catch(e){ BUMPS = []; console.warn("Não carregou os bumps:", e); }
+  $("tk").textContent = fmt(BASE);
+  renderBumps(); upd(); checa();
+}
+function checa(){
+  const ok = $("nome").value.trim().length > 1 && $("email").checkValidity() && $("email").value.includes(".") && dig($("zap").value).length >= 10;
+  if(ok && BUMPS.length) $("bb").classList.add("on");
+}
+["nome","email","zap"].forEach(id => $(id).addEventListener("input", checa));
+document.querySelectorAll("input[name=m]").forEach(r => r.addEventListener("change", upd));
+
+/* máscaras */
+const mask = (id, fn) => $(id).addEventListener("input", e => { e.target.value = fn(e.target.value); e.target.classList.remove("bad"); });
+mask("zap", v => { const d = dig(v).slice(0,11); return d.length>6 ? `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}` : d.length>2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d; });
+mask("cn", v => dig(v).slice(0,19).replace(/(\d{4})(?=\d)/g, "$1 "));
+mask("ce", v => { const d = dig(v).slice(0,4); return d.length>2 ? d.slice(0,2)+"/"+d.slice(2) : d; });
+mask("cv", v => dig(v).slice(0,4));
+mask("cpf", v => dig(v).slice(0,11).replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2"));
+["nome","email"].forEach(id => $(id).addEventListener("input", e => e.target.classList.remove("bad")));
+
+/* validação */
+function cpfOk(c){ c = dig(c); if(c.length!==11 || /^(\d)\1{10}$/.test(c)) return false;
+  for(let t=9;t<11;t++){ let s=0; for(let i=0;i<t;i++) s += c[i]*(t+1-i); if(((s*10)%11)%10 != c[t]) return false } return true }
+function luhn(n){ n = dig(n); let s=0, a=false; for(let i=n.length-1;i>=0;i--){ let x=+n[i]; if(a){ x*=2; if(x>9) x-=9 } s+=x; a=!a } return n.length>=13 && s%10===0 }
+function erro(msg, id){
+  $("err").textContent = msg; $("err").classList.add("on");
+  if(id){ $(id).classList.add("bad"); $(id).focus(); }
+  return false;
+}
+
+/* rastreio: UTMs (da URL ou guardadas pelo /t.js da landing) e cookies do pixel */
+function rastreio(){
+  const u = {}, q = new URLSearchParams(location.search);
+  try{ const st = JSON.parse(localStorage.getItem("p4t") || "null"); if(st && st.p) Object.assign(u, st.p); }catch(e){}
+  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src","fbclid","ttclid","gclid"].forEach(k => { if(q.get(k)) u[k] = q.get(k); });
+  const ck = n => { const m = document.cookie.match("(^|;)\\s*" + n + "=([^;]+)"); return m ? decodeURIComponent(m[2]) : null; };
+  let fbc = ck("_fbc"); if(!fbc && u.fbclid) fbc = "fb.1." + Date.now() + "." + u.fbclid;
+  return { utm: u, fbp: ck("_fbp"), fbc };
+}
+const EVENT_ID = "ev_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+
+/* Appmax: tokenização */
+const AX = { ip: null, cb: null, ready: false };
+window.p4AxInit = function(){
+  if(AX.ready || !window.AppmaxScripts) return;
+  try{
+    AppmaxScripts.init({
+      externalId: APPMAX_EXTERNAL_ID,
+      onIp: r => { AX.ip = (r && r.ip) || null; },
+      onTokenize: r => { const t = r && (r.token || r); if(AX.cb) AX.cb(t ? null : "Cartão não validado. Confira os dados.", t); },
+      onError: e => { console.warn("appmax", e && e.code, e && e.message);
+        if(AX.cb && (!e || e.stage === "tokenize" || e.stage === "setup")) AX.cb(e && e.status === 422 ? "Confira os dados do cartão." : "Não conseguimos validar o cartão. Confira os dados ou pague com Pix."); }
+    });
+    AX.ready = true;
+  }catch(e){ console.warn("appmax init", e); }
+};
+$("axf").addEventListener("submit", e => e.preventDefault());
+function tokenizar(exp){
+  return new Promise((ok, falha) => {
+    const f = $("axf");
+    if(!AX.ready || !window.AppmaxScripts) return falha("O pagamento com cartão ainda está carregando. Aguarde uns segundos e tente de novo.");
+    const set = (n, v) => { f.querySelector(`[name="${n}"]`).value = v; };
+    set("card-number", dig($("cn").value)); set("card-holder-name", $("ch").value.trim());
+    set("exp-month", exp[0]); set("exp-year", "20" + exp[1]); set("cvv", dig($("cv").value));
+    let feito = false;
+    const fim = (err, token) => { if(feito) return; feito = true; clearTimeout(t); AX.cb = null; f.reset(); err ? falha(err) : ok(token); };
+    const t = setTimeout(() => fim("Não conseguimos validar o cartão (tempo esgotado). Tente de novo ou pague com Pix."), 25000);
+    AX.cb = fim;
+    try{ f.requestSubmit(); }catch(e){ fim("Seu navegador não conseguiu enviar o cartão. Tente o Pix."); }
+  });
+}
+(function(){ const s = document.createElement("script"); s.src = APPMAX_SCRIPT; s.async = true; s.onload = () => window.p4AxInit(); document.head.appendChild(s); })();
+
+/* envio */
+const obrigado = id => `${ORIGIN}/obrigado/${encodeURIComponent(id)}`;
+async function enviar(e){
+  e.preventDefault();
+  $("err").classList.remove("on");
+  const nome = $("nome").value.trim().replace(/\s+/g, " "), email = $("email").value.trim(), zap = dig($("zap").value);
+  const metodo = document.querySelector("input[name=m]:checked").value;
+  if(nome.split(" ").length < 2) return erro("Digite seu nome completo (nome e sobrenome).", "nome");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erro("Confira seu e-mail: é nele que o acesso chega.", "email");
+  if(zap.length < 10) return erro("Confira seu WhatsApp com DDD.", "zap");
+
+  // Só os IDs dos bumps: o servidor recalcula o preço (o total do navegador é ignorado).
+  const dados = { nome, email, whatsapp: zap, bumps: selecionados().map(Number), metodo, event_id: EVENT_ID, ...rastreio() };
+
+  let exp;
+  if(metodo === "cartao"){
+    exp = $("ce").value.split("/");
+    if(!luhn($("cn").value)) return erro("Número do cartão inválido.", "cn");
+    if($("ch").value.trim().length < 3) return erro("Digite o nome impresso no cartão.", "ch");
+    if(exp.length !== 2 || +exp[0] < 1 || +exp[0] > 12 || exp[1].length !== 2) return erro("Validade inválida (use MM/AA).", "ce");
+    if(dig($("cv").value).length < 3) return erro("CVV inválido.", "cv");
+    if(!cpfOk($("cpf").value)) return erro("CPF do titular inválido.", "cpf");
+  }
+
+  const btn = $("go"), txt = btn.textContent;
+  btn.disabled = true; btn.textContent = metodo === "pix" ? "Gerando Pix..." : "Processando pagamento...";
+  const volta = msg => { btn.disabled = false; btn.textContent = txt; upd(); return erro(msg); };
+
+  try{
+    if(metodo === "cartao"){
+      const token = await tokenizar(exp);
+      Object.assign(dados, { token, titular: $("ch").value.trim(), cpf: dig($("cpf").value), parcelas: 1, ip: AX.ip, final_cartao: dig($("cn").value).slice(-4) });
+    }
+    const r = await fetch(API + "/pedido", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) });
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok) return volta(j.erro || "Não foi possível concluir. Tente novamente.");
+
+    if(metodo === "pix") return telaPix(j);
+    if(j.status === "recusado") return volta(j.mensagem || "Pagamento não aprovado. Tente outro cartão ou pague com Pix.");
+    location.href = obrigado(j.pedido_id); // aprovado ou em análise: a página de obrigado acompanha
+  }catch(err){
+    return volta(typeof err === "string" ? err : "Falha de conexão. Confira sua internet e tente de novo.");
+  }
+  return false;
+}
+
+/* tela do Pix + acompanhamento */
+function telaPix(j){
+  $("pv").textContent = fmt(totalAtual());
+  $("qr").src = "data:image/svg+xml;base64," + j.qr_code_base64;
+  $("pc").value = j.pix_copia_cola;
+  $("f").style.display = "none";
+  $("pixbox").classList.add("on");
+  window.scrollTo({ top: $("pixbox").offsetTop - 10, behavior: "smooth" });
+
+  $("cp").onclick = () => {
+    const done = () => { $("cp").textContent = "Código copiado!"; setTimeout(() => $("cp").textContent = "Copiar código Pix", 2500); };
+    (navigator.clipboard ? navigator.clipboard.writeText(j.pix_copia_cola) : Promise.reject()).then(done).catch(() => { $("pc").select(); document.execCommand("copy"); done(); });
+  };
+
+  const fim = new Date(j.expira_em).getTime();
+  const relogio = setInterval(() => {
+    const s = Math.max(0, Math.floor((fim - Date.now()) / 1000));
+    $("exp").textContent = `O código expira em ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+    if(!s) clearInterval(relogio);
+  }, 1000);
+
+  const verifica = setInterval(async () => {
+    try{
+      const r = await fetch(`${ORIGIN}/api/pedido/${encodeURIComponent(j.pedido_id)}/status`, { cache: "no-store" });
+      const { status } = await r.json();
+      if(status === "pago"){ clearInterval(verifica); clearInterval(relogio); $("ws").textContent = "Pagamento confirmado! Abrindo seu acesso..."; location.href = obrigado(j.pedido_id); }
+      else if(status === "expirado" || status === "recusado"){
+        clearInterval(verifica); clearInterval(relogio);
+        $("wait").innerHTML = `<span>${status === "expirado" ? "O Pix expirou." : "Pagamento não concluído."}</span>`;
+        $("exp").innerHTML = `<a href="" style="color:var(--r);font-weight:700">Gerar outro Pix</a>`;
+      }
+    }catch(e){ /* sem internet: tenta de novo no próximo ciclo */ }
+  }, 5000);
+}
+
+upd(); carregar();
+</script>
+</body>
+</html>
